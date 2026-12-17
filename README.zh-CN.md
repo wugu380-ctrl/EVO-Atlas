@@ -6,9 +6,20 @@
 
 ## 跟着 617 号宝马跑纽北
 
+**纽北 24 秒** · 打开声音，听 617 号宝马出大转盘、上长直道。画面来自 11 月 30 日第 3 圈的游戏回放，圈速 **10:18.819**。仪表读数根据录像画面估算，赛道位置仅供参考。
+
+https://github.com/user-attachments/assets/93db1724-f216-4101-9adf-f94c9165e8bd
+
+[下载 24 秒横屏演示（1080p MP4，9.7 MB）](https://github.com/wugu380-ctrl/EVO-Atlas/raw/refs/heads/main/docs/EVO-Atlas-Demo.mp4)
+
+<details>
+<summary>查看原版 28.5 秒精华</summary>
+
 **28.5 秒实跑精华**来自 11 月 30 日单人练习的第 3 圈，游戏计时 **10:18.819**。上面的 **8:33.405** 是后来那场六圈练习的成绩。
 
 https://github.com/user-attachments/assets/58b5b7ea-20c6-4e56-854c-92b88d4cc944
+
+</details>
 
 [下载完整视频（1080p MP4，514 MiB）](https://github.com/wugu380-ctrl/EVO-Atlas/releases/download/v0.16.2-preview.1/EVO-Atlas-Nordschleife-617-10m18s819-1080p.mp4) · [在 GitHub 发布页看精华](https://github.com/wugu380-ctrl/EVO-Atlas/releases/tag/v0.16.2-preview.1)
 

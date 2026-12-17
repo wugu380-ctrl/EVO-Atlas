@@ -8,11 +8,26 @@
 
 ## On track with the #617 BMW · 纽北实跑
 
+**24 seconds at the Nordschleife · 纽北 24 秒**
+
+Ride along through the Karussell and onto Döttinger Höhe. These clips come from the **10:18.819** lap. The on-screen gauges are estimates from the replay HUD. The track position is approximate.
+
+https://github.com/user-attachments/assets/93db1724-f216-4101-9adf-f94c9165e8bd
+
+[Download the 24 s video · 下载横屏演示 (1080p MP4, 9.7 MB)](https://github.com/wugu380-ctrl/EVO-Atlas/raw/refs/heads/main/docs/EVO-Atlas-Demo.mp4) · [中文说明](README.zh-CN.md)
+
+打开声音，听 617 号宝马出大转盘、上长直道。这段回放来自 **10:18.819** 的实录圈。仪表读数根据录像画面估算，赛道位置仅供参考。
+
+<details>
+<summary>Earlier highlights · 查看原版 28.5 秒精华</summary>
+
 **28.5 s highlights from an earlier lap · 早期实跑精华**
 
 30 November 2026 · Lap 3 · **10:18.819**
 
 https://github.com/user-attachments/assets/58b5b7ea-20c6-4e56-854c-92b88d4cc944
+
+</details>
 
 [Download the full lap · 下载完整视频 (1080p MP4, 514 MiB)](https://github.com/wugu380-ctrl/EVO-Atlas/releases/download/v0.16.2-preview.1/EVO-Atlas-Nordschleife-617-10m18s819-1080p.mp4) · [Watch the highlights on GitHub · 在线看精华](https://github.com/wugu380-ctrl/EVO-Atlas/releases/tag/v0.16.2-preview.1)
 
