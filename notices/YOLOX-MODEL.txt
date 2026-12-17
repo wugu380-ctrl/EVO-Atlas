@@ -1,0 +1,28 @@
+YOLOX COCO vehicle observations
+
+Upstream project: Megvii-BaseDetection / YOLOX
+Release: 0.1.1rc0
+https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0
+Upstream ONNX model list and 416 x 416 input specification:
+https://github.com/Megvii-BaseDetection/YOLOX/blob/main/demo/ONNXRuntime/README.md
+
+Project license: Apache License, Version 2.0 (see LICENSE-YOLOX.txt)
+https://raw.githubusercontent.com/Megvii-BaseDetection/YOLOX/0.1.1rc0/LICENSE
+License file SHA-256:
+577c03d505ec80f667ebf96ebd0cc4f6825c817ca1088ee348c48aaabd51bd92
+
+The detector accepts the following unmodified upstream ONNX artifacts.
+Only one model is required. SHA-256 values were calculated locally from
+the published downloads and checked against a second download.
+
+YOLOX-Tiny (20,219,662 bytes)
+https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx
+427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7
+
+YOLOX-Nano (3,659,407 bytes)
+https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx
+c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d
+
+EVO Atlas performs local inference on individual images. Detected objects
+are observations only. Missed objects and false detections are possible.
+These models have no game-specific training or validation supplied here.

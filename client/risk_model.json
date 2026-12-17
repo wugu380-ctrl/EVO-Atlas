@@ -1,0 +1,61 @@
+{
+  "format": "atlas-synthetic-logit-v1",
+  "source": "synthetic",
+  "features": [
+    "width",
+    "bottom",
+    "lateral_widths",
+    "inward_widths_per_s",
+    "expansion_per_s",
+    "bottom_rate",
+    "expansion_jitter",
+    "side_jitter",
+    "in_lane",
+    "projected_lane",
+    "closing_in_lane",
+    "closing_projected",
+    "near_in_lane",
+    "near_projected",
+    "entering_lane",
+    "near_entry",
+    "moving_away",
+    "expansion_both_steps"
+  ],
+  "bias": -4.2197176585,
+  "weights": [
+    -0.3241018509,
+    -0.1402458559,
+    0.5045226202,
+    -0.5520977521,
+    -1.3435886854,
+    4.4255336878,
+    -0.4999360903,
+    -0.1170864723,
+    -1.5081790151,
+    0.9189291011,
+    3.6611467303,
+    6.6550649388,
+    0.1397344105,
+    2.0990002878,
+    -0.2803092552,
+    1.9592658773,
+    -2.4557281526,
+    -0.6702526099
+  ],
+  "threshold": 0.8,
+  "training": {
+    "seed": 161031,
+    "draws_per_family": 6500,
+    "scenes": 45469,
+    "families": [
+      "closing",
+      "cut_in",
+      "parallel",
+      "cruise",
+      "pulling_away",
+      "cut_out",
+      "braking"
+    ],
+    "future_seconds": 1.2
+  }
+}

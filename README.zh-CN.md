@@ -1,0 +1,91 @@
+# EVO Atlas · 神力科莎 EVO 驾驶辅助
+
+[English](README.md) · [下载源码](https://github.com/wugu380-ctrl/EVO-Atlas/archive/refs/heads/main.zip) · [公开求助](https://github.com/wugu380-ctrl/EVO-Atlas/issues)
+
+**明明前面没车，为什么突然踩刹车？** 我们把游戏里遇到的问题拆成了一个能在电脑上复现的例子。画面不变，检测框左边缘只移动 1 像素，制动请求就从 0 变成了 45%。
+
+![合成赛道单圈实测。左侧为速度曲线，右侧为按速度着色的轨迹，圆圈标出最高速度。](docs/lap.svg)
+
+Atlas 最初用于《神力科莎 EVO》单人模式的赛道跟踪、公路导航和跟车实验。这里公开了规划、感知、控制代码和离线模拟器。**公开版默认跑合成赛道，不能直接接管游戏。** 不需要游戏、方向盘、摄像头或模型权重。
+
+如果你也想知道这脚刹车是怎么来的，欢迎点颗 **⭐ Star**，或者到下面的 Issue 里留下一个想法。
+
+## 先试试那一脚刹车
+
+准备 Python 3.12，在源码根目录运行以下命令即可。
+
+```sh
+python -m pip install numpy
+python -X utf8 examples/false_brake.py
+```
+
+[示例](examples/false_brake.py)生成 960 × 540 的座舱画面，把车速固定在 12.5 km/h。只有第一帧出现模拟检测框，后面都为空。程序实际调用[座舱过滤](client/around_view.py)和[跟车规划](client/lookout.py)模块。
+
+| 左边界 | 挡风玻璃复检 | 速度上限 | 1 秒后的制动请求 |
+| ---: | --- | ---: | ---: |
+| 34 像素 | 未见车辆 | 55 km/h | 0% |
+| 35 像素 | 跳过复检 | 0 km/h | **45%** |
+| 34 像素 | 检出模拟近车 | 0 km/h | **45%** |
+
+复检条件的分界点恰好在 34.56 像素。第二行说明了一条误刹路径，第三行说明为什么不能直接把大框全部丢掉。表中的百分比是模拟程序的制动请求。游戏中那次误刹的触发原因还没有确定。
+
+## 一起解决三个问题
+
+| 任务 | 怎么帮忙 |
+| --- | --- |
+| [#1 前视误刹](https://github.com/wugu380-ctrl/EVO-Atlas/issues/1) | 换一个分辨率或一组检测框，试着消除误刹，同时保留近车制动。 |
+| [#2 急弯转向延迟](https://github.com/wugu380-ctrl/EVO-Atlas/issues/2) | 分别增加 0、40、80 毫秒指令延迟，比较左弯和右弯的横向偏差。 |
+| [#3 第一次试跑](https://github.com/wugu380-ctrl/EVO-Atlas/issues/3) | 不用写代码，试试能否启动和完成一圈，告诉我们哪里看不懂。 |
+
+可以直接用中文评论。[参与说明](CONTRIBUTING.md)里有反馈格式。请不要提交个人遥测、游戏文件、账号信息或完整日志。
+
+## 在 Windows 上跑一圈
+
+使用 Windows x64、带 Tcl/Tk 的 CPython 3.12 x64 和 PowerShell。在解压后含有 `bootstrap.ps1` 的目录运行以下命令。
+
+```powershell
+.\bootstrap.ps1
+$py = '.\.venv\Scripts\python.exe'
+& $py -B -X utf8 .\examples\lap.py --svg lap.svg
+& $py -B -X utf8 .\client\copilot.py --demo
+```
+
+第一步会创建独立环境、安装依赖并运行测试，首次安装需要访问软件包源。点「开始模拟刷圈」后，车辆会沿合成路线行驶，完成一圈后停下。生成的 `lap.svg` 可以用浏览器打开。参考模拟以 20 Hz 运行，路线长 1,004.82 米，模拟用时 46.50 秒，最高速度 138.40 km/h。
+
+<details>
+<summary>系统限制脚本执行时，手动准备环境</summary>
+
+```powershell
+py -3.12 -m venv .venv
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install --only-binary=:all: -r requirements.txt
+& $py -m pip install --only-binary=:all: --no-deps -r requirements-capture.txt
+& $py -B -X utf8 -m unittest discover -s tests
+```
+
+如果 `python` 指向 64 位 Python 3.12，可以用它代替 `py -3.12`。采集依赖单独安装，避免两套 OpenCV 共用同一模块。此时 pip 可能仍然报告缺少带界面的 OpenCV。完成后运行上面的两条示例命令。
+
+</details>
+
+<details>
+<summary>在本机构建演示程序</summary>
+
+```powershell
+.\bootstrap.ps1 -Installer
+.\dist\AtlasResearch.exe --demo
+```
+
+需要 Windows 的 .NET Framework 4.x C# 编译器。构建过程会检查安装包内的文件摘要，不会实际安装。默认没有外部检测权重，自检结果里的 `"vision": null` 表示跳过了模型推理。
+
+</details>
+
+## 已验证到哪一步
+
+- **公开版**基于 0.16.2。Windows 本机 252 项自动化测试通过，编译后的程序完成一圈离线演示，安装包内置校验通过。尚未在另一台电脑全新安装。
+- **游戏内原型**在有车流时出现过意外制动。另一次无车流试车在换挡附近偏离了路线。最终修订版还没在游戏内跑完全程，也没有验证所有车型、道路和车流条件。
+
+公开版不含游戏资源包读取器、地图、个人驾驶数据、视觉权重、驱动或二进制安装包。仅供离线模拟研究。禁止用于联机比赛或现实车辆。
+
+[模块清单](PROJECT.md) · [第三方说明](THIRD_PARTY.md) · [文件校验](FILES.sha256)
+
+本项目独立开发，与游戏厂商无官方隶属关系。目前没有为项目指定开源许可证。

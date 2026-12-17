@@ -1,0 +1,2 @@
+# Use --no-deps AFTER installing requirements.txt. Do not install a second cv2.
+windows-capture==2.0.1
