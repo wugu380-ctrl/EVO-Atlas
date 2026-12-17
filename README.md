@@ -6,6 +6,22 @@
 
 **赛道刷圈已经跑通。** 我们用早期赛道辅助程序驾驶 617 号 BMW M2 CS Racing，在《神力科莎 EVO》单人练习中一场跑完纽北 **6 圈**，该场最快 **8:33.405**。目前求助的误刹和偏离路线都出现在自由驾驶公路测试中。
 
+## On track with the #617 BMW · 纽北实跑
+
+**28.5 s highlights from an earlier lap · 早期实跑精华**
+
+30 November 2026 · Lap 3 · **10:18.819**
+
+https://github.com/user-attachments/assets/58b5b7ea-20c6-4e56-854c-92b88d4cc944
+
+[Download the full lap · 下载完整视频 (1080p MP4, 514 MiB)](https://github.com/wugu380-ctrl/EVO-Atlas/releases/download/v0.16.2-preview.1/EVO-Atlas-Nordschleife-617-10m18s819-1080p.mp4) · [Watch the highlights on GitHub · 在线看精华](https://github.com/wugu380-ctrl/EVO-Atlas/releases/tag/v0.16.2-preview.1)
+
+The full video follows one timed lap at normal speed, with the original engine audio and synchronized replay angles. Watch the steering, throttle and brake inputs in the lower left as the car drops into the Karussell at **06:01**. The **8:33.405** lap came in a later session.
+
+录像是 11 月 30 日的第 3 圈，游戏计时 **10:18.819**。后来的六圈练习才跑到 **8:33.405**。整圈视频 **06:01** 进大转盘，**09:14** 上德廷格大直道，**10:20** 冲线。
+
+## Offline demo
+
 Our open questions concern **Free Roam roads**. The public preview lets you investigate those issues offline. The chart below shows the demo's synthetic circuit.
 
 ![EVO Atlas synthetic lap. Speed over time and on the circuit, with peak speed marked on both.](docs/lap.svg)
