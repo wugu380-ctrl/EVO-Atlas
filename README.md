@@ -2,15 +2,21 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Help wanted](https://github.com/wugu380-ctrl/EVO-Atlas/issues) · [Download source](https://github.com/wugu380-ctrl/EVO-Atlas/archive/refs/heads/main.zip)
 
-**Why does an empty road make a driving assistant brake?** Move one side of a simulated detection box by a single pixel. Atlas goes from cruising to requesting 45% braking. You can reproduce it with Python and NumPy in a few seconds.
+**Six laps of the Nürburgring Nordschleife in one Assetto Corsa EVO practice session.** Our earlier circuit controller drove the #617 BMW M2 CS Racing for all six laps. EVO recorded a session best of **8:33.405**.
+
+**赛道刷圈已经跑通。** 我们用早期赛道辅助程序驾驶 617 号 BMW M2 CS Racing，在《神力科莎 EVO》单人练习中一场跑完纽北 **6 圈**，该场最快 **8:33.405**。目前求助的误刹和偏离路线都出现在自由驾驶公路测试中。
+
+Our open questions concern **Free Roam roads**. The public preview lets you investigate those issues offline. The chart below shows the demo's synthetic circuit.
 
 ![EVO Atlas synthetic lap. Speed over time and on the circuit, with peak speed marked on both.](docs/lap.svg)
 
-EVO Atlas is an independent driver assistance prototype for **Assetto Corsa EVO** single-player research. The public build runs **offline**. Explore how a controller steers through a bend, how the planner reacts to a lead vehicle, and how a bad detection can keep the brakes on. You don't need the game, a wheel or a GPU.
+EVO Atlas is an independent driver assistance project for single-player simulation. The public build runs **offline** without the game, a wheel or a GPU.
 
-**神力科莎 EVO 单人驾驶辅助研究。** 公开版能跑合成赛道，也能复现误刹。欢迎来[一起排查](https://github.com/wugu380-ctrl/EVO-Atlas/issues)，如果想看后续进展，给项目点颗 ⭐ Star 吧。
+公开版能跑合成赛道，也能复现误刹。欢迎来[一起排查](https://github.com/wugu380-ctrl/EVO-Atlas/issues)，如果想看后续进展，给项目点颗 ⭐ Star 吧。
 
 ## One pixel, two decisions
+
+**Why does an empty road make a driving assistant brake?** Move one side of a simulated detection box by a single pixel. Atlas goes from cruising to requesting 45% braking.
 
 With Python 3.12 and NumPy, run this from the repository root.
 
@@ -82,7 +88,7 @@ The build uses PyInstaller and the .NET Framework 4.x C# compiler. It runs `Atla
 ## What has been tested?
 
 - **Public snapshot, based on 0.16.2** · The Windows reference run passed 252 automated tests. The compiled demo completed a synthetic lap. The installer passed its embedded payload check. A fresh installation on another PC is still an open task.
-- **Earlier in-game trials** · The single-player prototype braked unexpectedly in traffic and left the route during a separate clear-road run. The final revision has yet to complete the full road test. Performance across all cars, routes and traffic conditions is unverified.
+- **Free Roam road tests** · The single-player prototype braked unexpectedly in traffic and left the route during a separate clear-road run. The final revision has yet to complete the full road test. Performance across all cars, routes and traffic conditions is unverified.
 
 The public launcher uses generated geometry. Game package readers, maps, personal telemetry, model weights, drivers and binaries are excluded. The source retains controller and adapter code for review. This project is for offline simulation only. No multiplayer or real-world vehicle use.
 
